@@ -1,0 +1,1940 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contabilidad Gubernamental Bolivia - Ejercicios Practicos</title>
+  <style>
+    :root {
+      --bg: #f5f7f3;
+      --surface: #ffffff;
+      --surface-2: #eef2ed;
+      --ink: #17211b;
+      --muted: #59665e;
+      --line: #d9e0d8;
+      --brand: #1f7a5c;
+      --brand-2: #0d5f84;
+      --accent: #b73535;
+      --warn: #9c681f;
+      --good: #1b7d48;
+      --shadow: 0 18px 40px rgba(26, 43, 32, .12);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(180deg, rgba(31, 122, 92, .09), transparent 380px),
+        var(--bg);
+      line-height: 1.45;
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .shell { min-height: 100vh; display: grid; grid-template-rows: auto 1fr; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(245, 247, 243, .92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+
+    .topbar {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .topbar .brandmark { flex: 1 1 220px; }
+    .topbar .main-nav { flex: 1 1 100%; }
+
+    .brandmark {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .seal {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, var(--brand), var(--brand-2));
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 800;
+      letter-spacing: 0;
+      flex: 0 0 auto;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin-bottom: 2px;
+      font-size: clamp(1.08rem, 2vw, 1.35rem);
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: .92rem;
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .tab, .btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      min-height: 40px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: .18s ease;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .tab[aria-selected="true"], .btn.primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: white;
+    }
+
+    .btn.ghost { background: transparent; }
+    .btn.danger { color: #8d2525; border-color: #e4bcbc; }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .iconbtn { width: 40px; padding: 0; flex: 0 0 auto; }
+
+    main {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 18px 46px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(290px, .65fr);
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+
+    .intro {
+      padding: 28px;
+      background:
+        linear-gradient(135deg, rgba(31, 122, 92, .12), rgba(13, 95, 132, .08)),
+        var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .intro h2 {
+      font-size: clamp(1.55rem, 4vw, 3rem);
+      line-height: 1.04;
+      margin-bottom: 12px;
+      max-width: 850px;
+      letter-spacing: 0;
+    }
+
+    .intro p { color: var(--muted); max-width: 850px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, .72);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      min-height: 86px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--brand-2);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+
+    .quick-panel {
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 12px;
+    }
+
+    .quick-panel h3 { margin-bottom: 2px; }
+    .small { color: var(--muted); font-size: .9rem; }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr 190px 170px 160px;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: end;
+    }
+
+    .field { display: grid; gap: 6px; }
+    label {
+      font-weight: 800;
+      font-size: .82rem;
+      color: #2d3a31;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 11px;
+      background: white;
+      color: var(--ink);
+      min-height: 42px;
+    }
+
+    textarea { min-height: 108px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      outline: 3px solid rgba(31, 122, 92, .18);
+      border-color: var(--brand);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 390px) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .exercise-list {
+      display: grid;
+      gap: 10px;
+      max-height: 690px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .exercise-item {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      display: grid;
+      gap: 7px;
+    }
+
+    .exercise-item.active {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(31, 122, 92, .14);
+    }
+
+    .meta {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: .76rem;
+      font-weight: 800;
+      background: var(--surface-2);
+      color: #334139;
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+
+    .pill.good { color: var(--good); background: #eaf6ef; border-color: #cce8d6; }
+    .pill.warn { color: var(--warn); background: #fff4df; border-color: #ecd4a8; }
+    .pill.accent { color: var(--accent); background: #faeaea; border-color: #edc8c8; }
+
+    .exercise-card h2 { margin-bottom: 8px; }
+    .prompt {
+      background: #f7faf6;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+
+    .data-grid {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin: 12px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      background: white;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background: #eef5f0; color: #203529; font-size: .88rem; }
+    tr:last-child td { border-bottom: 0; }
+
+    .answer-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: start;
+      margin-top: 14px;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: #eaf6ef; border-color: #b9dfc8; }
+    .feedback.no { background: #fff4df; border-color: #e6c98e; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .admin-locked {
+      max-width: 520px;
+      margin: 32px auto;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, .8fr) minmax(0, 1.2fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .stack { display: grid; gap: 10px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    .summary-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .summary-row:last-child { border-bottom: 0; }
+
+    .callout {
+      border-left: 4px solid var(--brand);
+      background: #eef8f3;
+      padding: 12px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .sqlbox {
+      font-family: Consolas, Monaco, monospace;
+      font-size: .84rem;
+      min-height: 170px;
+      white-space: pre;
+    }
+
+    .empty {
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      background: #fafcf9;
+    }
+
+    @media (max-width: 980px) {
+      .topbar, .hero, .layout, .admin-grid { grid-template-columns: 1fr; }
+      nav { justify-content: flex-start; }
+      .toolbar { grid-template-columns: 1fr 1fr; }
+      .quick-panel { grid-template-rows: auto; }
+    }
+
+    @media (max-width: 640px) {
+      main { padding: 14px 12px 32px; }
+      .topbar { padding: 12px; }
+      .subtitle { white-space: normal; }
+      .intro { padding: 18px; }
+      .stats, .two-col, .three-col, .toolbar, .answer-grid { grid-template-columns: 1fr; }
+      .tab { flex: 1 1 auto; }
+      .exercise-list { max-height: 420px; }
+      .panel { padding: 14px; }
+      nav.main-nav { width: 100%; }
+      nav.main-nav .tab { flex: 1 1 45%; font-size: .85rem; padding: 8px 6px; }
+      .userbar { width: 100%; justify-content: space-between; }
+    }
+
+    .auth-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px 14px;
+      background:
+        linear-gradient(160deg, rgba(31, 122, 92, .14), rgba(13, 95, 132, .1)),
+        var(--bg);
+    }
+
+    .auth-card {
+      width: min(480px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+
+    .auth-card h2 { margin-bottom: 6px; }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .auth-tabs button {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      border-radius: 8px;
+      min-height: 42px;
+      font-weight: 700;
+    }
+
+    .auth-tabs button.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: white;
+    }
+
+    .auth-form { display: none; gap: 12px; }
+    .auth-form.active { display: grid; }
+    .auth-error {
+      color: #8d2525;
+      background: #faeaea;
+      border: 1px solid #edc8c8;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: .9rem;
+      display: none;
+    }
+    .auth-error.show { display: block; }
+
+    .userbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .user-chip {
+      font-size: .82rem;
+      color: var(--muted);
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .app-hidden { display: none !important; }
+
+    #studentShell #adminView { display: none !important; }
+
+    .prof-view { display: none; }
+    .prof-view.active { display: block; }
+
+    .students-table { width: 100%; min-width: 640px; }
+    .grades-table { width: 100%; min-width: 720px; }
+
+    .role-professor .seal {
+      background: linear-gradient(135deg, var(--brand-2), #0a4d6e);
+    }
+
+    .role-student .seal {
+      background: linear-gradient(135deg, var(--brand), #2d9a72);
+    }
+
+    .nota-pill {
+      display: inline-block;
+      min-width: 52px;
+      text-align: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: .85rem;
+    }
+
+    .nota-pill.alta { background: #eaf6ef; color: var(--good); border: 1px solid #cce8d6; }
+    .nota-pill.media { background: #fff4df; color: var(--warn); border: 1px solid #ecd4a8; }
+    .nota-pill.baja { background: #faeaea; color: var(--accent); border: 1px solid #edc8c8; }
+
+    .students-table tbody tr[data-student-id] { cursor: pointer; }
+    .students-table tbody tr[data-student-id]:hover { background: #f3faf6; }
+    .students-table tbody tr.selected { background: #e6f3ec; outline: 2px solid rgba(31, 122, 92, .25); }
+
+    .detail-panel { margin-top: 16px; }
+    .badge-readonly {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #eef5f0;
+      border: 1px solid var(--line);
+      font-size: .82rem;
+      font-weight: 700;
+      color: #2d5a45;
+    }
+    .register-note {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: .88rem;
+      color: var(--muted);
+    }
+
+    .menu-toggle { display: none; }
+
+    @media (min-width: 781px) {
+      .menu-toggle { display: none !important; }
+      nav.main-nav,
+      nav.main-nav.collapsed {
+        display: flex !important;
+        flex: 1 1 auto;
+        justify-content: flex-end;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .topbar { position: relative; padding-right: 56px; }
+      .menu-toggle {
+        display: inline-flex;
+        position: absolute;
+        right: 12px;
+        top: 12px;
+      }
+      nav.main-nav.collapsed { display: none; }
+      nav.main-nav {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      nav.main-nav .tab { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <section id="authScreen" class="auth-screen" aria-label="Acceso al sistema">
+    <div class="auth-card">
+      <div class="brandmark" style="margin-bottom:14px">
+        <div class="seal" aria-hidden="true">CG</div>
+        <div>
+          <h2>Contabilidad Gubernamental</h2>
+          <p class="small">INCOS El Alto — sesion con base de datos SQLite</p>
+        </div>
+      </div>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="active" data-auth-tab="login-estudiante">Estudiante</button>
+        <button type="button" data-auth-tab="login-profesor">Profesor</button>
+      </div>
+      <p id="authError" class="auth-error" role="alert"></p>
+      <form id="loginEstudianteForm" class="auth-form active">
+        <div class="field"><label for="loginUserEst">Usuario</label><input id="loginUserEst" autocomplete="username" required></div>
+        <div class="field"><label for="loginPassEst">Contrasena</label><input id="loginPassEst" type="password" autocomplete="current-password" required></div>
+        <button class="btn primary" type="submit">Ingresar como estudiante</button>
+        <p class="register-note">¿No tiene cuenta? <button type="button" class="btn ghost" id="goRegister" style="display:inline-flex;min-height:34px;padding:4px 10px">Registrarse</button></p>
+        <p class="small">Demo: <strong>estudiante</strong> / <strong>estudiante2026</strong></p>
+      </form>
+      <form id="loginProfesorForm" class="auth-form">
+        <div class="field"><label for="loginUserProf">Usuario</label><input id="loginUserProf" autocomplete="username" required placeholder="profesor"></div>
+        <div class="field"><label for="loginPassProf">Contrasena</label><input id="loginPassProf" type="password" autocomplete="current-password" required></div>
+        <button class="btn primary" type="submit">Ingresar como profesor</button>
+        <p class="small">Demo: <strong>profesor</strong> / <strong>profesor2026</strong></p>
+      </form>
+      <form id="registerForm" class="auth-form">
+        <div class="field"><label for="regName">Nombre completo</label><input id="regName" required></div>
+        <div class="field"><label for="regUser">Usuario</label><input id="regUser" autocomplete="username" required></div>
+        <div class="field"><label for="regPass">Contrasena</label><input id="regPass" type="password" autocomplete="new-password" required></div>
+        <div class="two-col">
+          <div class="field"><label for="regCode">Codigo</label><input id="regCode" placeholder="INCOS-2026-001"></div>
+          <div class="field"><label for="regCareer">Carrera</label><input id="regCareer" placeholder="Contabilidad"></div>
+        </div>
+        <div class="field"><label for="regEmail">Correo (opcional)</label><input id="regEmail" type="email"></div>
+        <button class="btn primary" type="submit">Crear cuenta</button>
+        <p class="register-note"><button type="button" class="btn ghost" id="backToLogin" style="display:inline-flex;min-height:34px;padding:4px 10px">Volver al login</button></p>
+      </form>
+    </div>
+  </section>
+  <div id="studentShell" class="shell role-student app-hidden">
+    <header>
+      <div class="topbar">
+        <div class="brandmark">
+          <div class="seal" aria-hidden="true">E</div>
+          <div>
+            <h1>Portal del Estudiante</h1>
+            <p class="subtitle">Practica ejercicios — sin permiso de edicion</p>
+          </div>
+        </div>
+        <button class="btn iconbtn menu-toggle stu-menu" type="button" aria-label="Abrir menu">☰</button>
+        <div class="userbar">
+          <span class="badge-readonly">Solo practicar</span>
+          <span class="user-chip" id="stuUserChip"></span>
+          <button class="btn ghost stu-logout" type="button">Salir</button>
+        </div>
+        <nav class="main-nav stu-nav collapsed" aria-label="Menu estudiante">
+          <button class="tab stu-tab" data-view="student" aria-selected="true">Practicar</button>
+          <button class="tab stu-tab" data-view="library" aria-selected="false">Guia clasificador</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="Resumen">
+        <div class="intro">
+          <h2>Resuelve y verifica tus respuestas</h2>
+          <p>Selecciona un ejercicio, responde y valida. Tu progreso se guarda automaticamente.</p>
+          <div class="stats" aria-label="Indicadores">
+            <div class="stat"><strong id="statTotal">0</strong><span>ejercicios disponibles</span></div>
+            <div class="stat"><strong id="statDone">0</strong><span>que has resuelto</span></div>
+            <div class="stat"><strong id="statScore">0%</strong><span>de aciertos</span></div>
+          </div>
+        </div>
+        <aside class="panel quick-panel">
+          <div>
+            <h3>Tu sesion</h3>
+            <p class="small" id="sessionInfo">—</p>
+          </div>
+          <button class="btn primary" id="startRandom" type="button">Practicar al azar</button>
+        </aside>
+      </section>
+
+      <section id="studentView" class="view active">
+        <div class="toolbar panel">
+          <div class="field">
+            <label for="search">Buscar ejercicio</label>
+            <input id="search" type="search" placeholder="Ej.: IDH, debe, haber, Villa Libertad, traspaso">
+          </div>
+          <div class="field">
+            <label for="categoryFilter">Categoria</label>
+            <select id="categoryFilter"></select>
+          </div>
+          <div class="field">
+            <label for="typeFilter">Tipo</label>
+            <select id="typeFilter">
+              <option value="">Todos</option>
+              <option value="Clasificacion">Clasificacion</option>
+              <option value="Calculo">Calculo</option>
+              <option value="Asiento">Asiento</option>
+              <option value="Caso">Caso</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="levelFilter">Nivel</label>
+            <select id="levelFilter">
+              <option value="">Todos</option>
+              <option value="Basico">Basico</option>
+              <option value="Intermedio">Intermedio</option>
+              <option value="Avanzado">Avanzado</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="layout">
+          <aside class="panel">
+            <div class="summary-row">
+              <div>
+                <strong>Lista de practicas</strong>
+                <p class="small" id="listCount">0 resultados</p>
+              </div>
+            </div>
+            <div class="exercise-list" id="exerciseList"></div>
+          </aside>
+
+          <article class="panel exercise-card" id="exerciseCard"></article>
+        </div>
+      </section>
+
+      <section id="adminView" class="view" hidden aria-hidden="true">
+        <div id="adminLock" class="panel admin-locked" hidden>
+          <p class="small">Inicie sesion como profesor para gestionar ejercicios.</p>
+        </div>
+
+        <div id="adminPanel" class="admin-grid">
+          <form class="panel stack" id="exerciseForm">
+            <h2>Nuevo ejercicio</h2>
+            <input type="hidden" id="editId">
+            <div class="two-col">
+              <div class="field">
+                <label for="formTitle">Titulo</label>
+                <input id="formTitle" required placeholder="Ej.: Registro de IDH municipal">
+              </div>
+              <div class="field">
+                <label for="formCategory">Categoria</label>
+                <select id="formCategory" required></select>
+              </div>
+            </div>
+            <div class="three-col">
+              <div class="field">
+                <label for="formType">Tipo</label>
+                <select id="formType">
+                  <option>Clasificacion</option>
+                  <option>Calculo</option>
+                  <option>Asiento</option>
+                  <option>Caso</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="formLevel">Nivel</label>
+                <select id="formLevel">
+                  <option>Basico</option>
+                  <option>Intermedio</option>
+                  <option>Avanzado</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="formEntity">Entidad</label>
+                <input id="formEntity" placeholder="Gobierno Municipal">
+              </div>
+            </div>
+            <div class="field">
+              <label for="formPrompt">Planteamiento</label>
+              <textarea id="formPrompt" required placeholder="Describa el caso, datos y requerimiento."></textarea>
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label for="formAnswer">Respuesta esperada</label>
+                <input id="formAnswer" required placeholder="Ej.: Debe / 120000 / 41100">
+              </div>
+              <div class="field">
+                <label for="formJustification">Justificacion</label>
+                <input id="formJustification" placeholder="Explique el criterio de registro.">
+              </div>
+            </div>
+            <div class="field">
+              <label for="formRows">Tabla opcional JSON</label>
+              <textarea id="formRows" placeholder='[{"Concepto":"Coparticipacion","Importe":"120000","Clasificador":"19200"}]'></textarea>
+            </div>
+            <div class="actions">
+              <button class="btn primary" type="submit">Guardar ejercicio</button>
+              <button class="btn" id="clearForm" type="button">Limpiar</button>
+            </div>
+          </form>
+
+          <div class="stack">
+            <div class="panel">
+              <h2>Gestion de datos</h2>
+              <div class="actions">
+                <button class="btn" id="exportJson" type="button">Exportar JSON</button>
+                <button class="btn" id="exportCsv" type="button">Exportar CSV</button>
+                <label class="btn" for="importFile">Importar JSON</label>
+                <input id="importFile" type="file" accept="application/json" hidden>
+              </div>
+              <p class="small" id="adminStatus">Los cambios se guardan en la base de datos SQLite.</p>
+              <button class="btn primary" id="syncDb" type="button">Sincronizar banco a base de datos</button>
+            </div>
+
+            <div class="panel">
+              <h2>Estudiantes registrados</h2>
+              <div class="data-grid">
+                <table class="students-table">
+                  <thead><tr><th>Usuario</th><th>Nombre</th><th>Carrera</th><th>Resueltos</th><th>Aciertos</th></tr></thead>
+                  <tbody id="studentsTableBody"><tr><td colspan="5">Cargando...</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="panel stack" hidden aria-hidden="true">
+              <h2>Supabase (opcional)</h2>
+              <p class="small">Cree una tabla con este SQL, pegue la URL y anon key, luego use sincronizar. La app sigue funcionando sin conexion usando localStorage.</p>
+              <textarea class="sqlbox" readonly>create table if not exists public.exercises (
+  id text primary key,
+  title text not null,
+  category text not null,
+  type text not null,
+  level text not null,
+  payload jsonb not null,
+  updated_at timestamptz default now()
+);
+alter table public.exercises enable row level security;
+create policy "lectura publica ejercicios" on public.exercises for select using (true);
+create policy "insercion publica ejercicios" on public.exercises for insert with check (true);
+create policy "actualizacion publica ejercicios" on public.exercises for update using (true);</textarea>
+              <div class="two-col">
+                <div class="field">
+                  <label for="supabaseUrl">URL</label>
+                  <input id="supabaseUrl" placeholder="https://xxxx.supabase.co">
+                </div>
+                <div class="field">
+                  <label for="supabaseKey">Anon key</label>
+                  <input id="supabaseKey" placeholder="eyJhbGci...">
+                </div>
+              </div>
+              <div class="actions">
+                <button class="btn primary" id="saveConfig" type="button">Guardar config</button>
+                <button class="btn" id="syncUp" type="button">Subir ejercicios</button>
+                <button class="btn" id="syncDown" type="button">Bajar ejercicios</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h2>Ejercicios cargados</h2>
+              <div id="adminList" class="stack"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="libraryView" class="view">
+        <div class="panel">
+          <h2>Guia rapida de clasificadores y registros</h2>
+          <div class="data-grid">
+            <table>
+              <thead><tr><th>Tema</th><th>Criterio practico</th><th>Ejemplo</th></tr></thead>
+              <tbody>
+                <tr><td>Presupuesto</td><td>Instrumento que estima ingresos, autoriza gastos y vincula POA con recursos de una entidad publica.</td><td>Villa Libertad 2022 programa saneamiento Bs. 180.000.</td></tr>
+                <tr><td>Clasificador presupuestario</td><td>Catalogo comun para Bolivia que ordena recursos y gastos por objeto, fuente, organismo, institucion, programa, proyecto y actividad.</td><td>Partida 25200 estudios; 34110 combustibles; 42230 maquinaria.</td></tr>
+                <tr><td>Ingreso</td><td>Cuando la entidad devenga o percibe recursos aumenta disponibilidad o cuentas por cobrar y se reconoce recurso.</td><td>Debe: Banco; Haber: Recursos por coparticipacion.</td></tr>
+                <tr><td>Egreso</td><td>Cuando se compromete/devenga/paga un gasto se reconoce gasto o activo y baja banco o nace obligacion.</td><td>Debe: Gasto por servicios; Haber: Cuentas por pagar o Banco.</td></tr>
+                <tr><td>Debe</td><td>Aumenta activos y gastos; disminuye pasivos, patrimonio e ingresos.</td><td>Compra de equipo: Debe Activo fijo.</td></tr>
+                <tr><td>Haber</td><td>Aumenta pasivos, patrimonio e ingresos; disminuye activos y gastos.</td><td>Recepcion de IDH: Haber Recursos IDH.</td></tr>
+                <tr><td>Traspaso</td><td>Redistribuye credito de una partida a otra sin exceder el techo total aprobado.</td><td>Disminuir 25200 Bs. 8.000 y aumentar 34110 Bs. 8.000.</td></tr>
+                <tr><td>DF / OF / RO</td><td>Use estos campos para identificar direccion o destino financiero, organismo financiador y rubro/origen de recursos segun directriz vigente.</td><td>OF Tesoro, RO coparticipacion, DF inversion municipal.</td></tr>
+                <tr><td>Programa, proyecto, actividad</td><td>Estructura que ubica el gasto dentro de objetivos institucionales.</td><td>Prog. 20 Salud, Proyecto 0001 Centro de Salud, Act. 01 Equipamiento.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="professorShell" class="shell role-professor app-hidden">
+    <header>
+      <div class="topbar">
+        <div class="brandmark">
+          <div class="seal" aria-hidden="true">P</div>
+          <div>
+            <h1>Portal del Profesor</h1>
+            <p class="subtitle">Notas, registro y gestion de ejercicios</p>
+          </div>
+        </div>
+        <button class="btn iconbtn menu-toggle prof-menu" type="button" aria-label="Menu">☰</button>
+        <div class="userbar">
+          <span class="badge-readonly">Gestion docente</span>
+          <span class="user-chip" id="profUserChip"></span>
+          <button class="btn ghost prof-logout" type="button">Salir</button>
+        </div>
+        <nav class="main-nav prof-nav collapsed" aria-label="Menu profesor">
+          <button class="tab prof-tab" data-view="grades" aria-selected="true">Notas y avance</button>
+          <button class="tab prof-tab" data-view="registration" aria-selected="false">Registro</button>
+          <button class="tab prof-tab" data-view="exercises" aria-selected="false">Ejercicios</button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <h2>Seguimiento del curso</h2>
+          <p>Revise notas y registro. Clic en un estudiante para ver cada respuesta.</p>
+          <div class="stats">
+            <div class="stat"><strong id="profStatStudents">0</strong><span>estudiantes</span></div>
+            <div class="stat"><strong id="profStatExercises">0</strong><span>ejercicios</span></div>
+            <div class="stat"><strong id="profStatAvg">0%</strong><span>promedio grupo</span></div>
+          </div>
+        </div>
+        <aside class="panel quick-panel">
+          <button class="btn primary" id="refreshReports" type="button">Actualizar reportes</button>
+        </aside>
+      </section>
+      <section id="gradesView" class="view prof-view active">
+        <div class="panel">
+          <h2>Notas y avance por estudiante</h2>
+          <div class="data-grid">
+            <table class="grades-table">
+              <thead>
+                <tr>
+                  <th>Codigo</th><th>Usuario</th><th>Nombre</th><th>Carrera</th>
+                  <th>Resueltos</th><th>Correctos</th><th>Incorrectos</th><th>Pendientes</th>
+                  <th>% aciertos</th><th>Nota</th>
+                </tr>
+              </thead>
+              <tbody id="gradesTableBody"><tr><td colspan="10">Cargando...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="panel detail-panel" id="studentDetailPanel" hidden>
+          <h3 id="detailStudentName"></h3>
+          <p class="small" id="detailSummary"></p>
+          <div class="data-grid">
+            <table class="grades-table">
+              <thead>
+                <tr><th>Ejercicio</th><th>Categoria</th><th>Tipo</th><th>Respuesta</th><th>Resultado</th><th>Fecha</th></tr>
+              </thead>
+              <tbody id="attemptsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section id="registrationView" class="view prof-view">
+        <div class="panel">
+          <h2>Registro de estudiantes</h2>
+          <div class="data-grid">
+            <table class="students-table">
+              <thead>
+                <tr><th>Fecha</th><th>Codigo</th><th>Usuario</th><th>Nombre</th><th>Correo</th><th>Carrera</th></tr>
+              </thead>
+              <tbody id="registrationTableBody"><tr><td colspan="6">Cargando...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <div id="profExercisesMount"></div>
+    </main>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "cg_bolivia_exercises_v1";
+    const CONFIG_KEY = "cg_bolivia_supabase_v1";
+    const API = "";
+
+    const categories = [
+      "Presupuesto publico",
+      "Clasificador presupuestario",
+      "Partidas presupuestarias",
+      "Debe y haber",
+      "Ingresos",
+      "Egresos",
+      "Traspasos",
+      "Villa Libertad 2022",
+      "Balance general",
+      "Programa proyecto actividad",
+      "SIGEP y TIC",
+      "Contabilidad intermedia"
+    ];
+
+    const classifierRows = [
+      ["10000", "Servicios personales", "Sueldos, jornales, aportes patronales"],
+      ["20000", "Servicios no personales", "Servicios basicos, consultorias, mantenimiento"],
+      ["30000", "Materiales y suministros", "Papeleria, combustibles, repuestos"],
+      ["40000", "Activos reales", "Equipo, maquinaria, construcciones"],
+      ["50000", "Activos financieros", "Compra de acciones, prestamos"],
+      ["60000", "Servicio de la deuda", "Amortizacion, intereses"],
+      ["70000", "Transferencias", "Transferencias corrientes o de capital"],
+      ["80000", "Impuestos, regalias y tasas", "Tributos y obligaciones similares"],
+      ["90000", "Otros gastos", "Asignaciones no clasificadas en grupos anteriores"]
+    ];
+
+    const partidaMap = [
+      { code: "11100", name: "Haberes basicos", group: "10000" },
+      { code: "13110", name: "Aporte patronal salud", group: "10000" },
+      { code: "21100", name: "Comunicaciones", group: "20000" },
+      { code: "21600", name: "Internet", group: "20000" },
+      { code: "22500", name: "Seguros", group: "20000" },
+      { code: "25200", name: "Estudios e investigaciones", group: "20000" },
+      { code: "25500", name: "Publicidad", group: "20000" },
+      { code: "31120", name: "Gastos por alimentacion", group: "30000" },
+      { code: "32100", name: "Papel", group: "30000" },
+      { code: "34110", name: "Combustibles", group: "30000" },
+      { code: "34200", name: "Productos quimicos", group: "30000" },
+      { code: "34500", name: "Productos de plastico", group: "30000" },
+      { code: "39700", name: "Utiles de escritorio", group: "30000" },
+      { code: "43110", name: "Equipo de oficina", group: "40000" },
+      { code: "43310", name: "Equipo de computacion", group: "40000" },
+      { code: "43500", name: "Equipo de comunicacion", group: "40000" },
+      { code: "46110", name: "Construcciones y mejoras", group: "40000" },
+      { code: "71610", name: "Transferencias a instituciones", group: "70000" }
+    ];
+
+    const entities = [
+      "Gobierno Autonomo Municipal de Villa Libertad",
+      "Gobierno Autonomo Departamental",
+      "Instituto Tecnico Superior",
+      "Hospital Municipal",
+      "Unidad Educativa Fiscal",
+      "Empresa Publica Municipal",
+      "Asamblea Legislativa Departamental",
+      "Direccion Administrativa Financiera"
+    ];
+
+    const programs = [
+      ["10", "Administracion central", "0000", "01", "Funcionamiento institucional"],
+      ["20", "Salud municipal", "0001", "02", "Equipamiento de centro de salud"],
+      ["30", "Educacion", "0002", "03", "Mantenimiento de aulas"],
+      ["40", "Saneamiento basico", "0003", "04", "Red de agua potable"],
+      ["50", "Desarrollo productivo", "0004", "05", "Apoyo a ferias productivas"],
+      ["60", "Seguridad ciudadana", "0005", "06", "Camara y comunicacion"]
+    ];
+
+    const state = {
+      exercises: [],
+      filtered: [],
+      selectedId: null,
+      progress: {},
+      user: null
+    };
+
+    async function api(path, options = {}) {
+      const response = await fetch(`${API}/api${path}`, {
+        credentials: "include",
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+        ...options,
+        body: options.body ? JSON.stringify(options.body) : undefined
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Error de servidor.");
+      return data;
+    }
+
+    function showAuthError(message) {
+      const box = document.getElementById("authError");
+      box.textContent = message || "";
+      box.classList.toggle("show", Boolean(message));
+    }
+
+    function setAuthForm(name) {
+      document.querySelectorAll("[data-auth-tab]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.authTab === name || (name === "register" && btn.dataset.authTab === "login-estudiante"));
+      });
+      document.getElementById("loginEstudianteForm").classList.toggle("active", name === "login-estudiante");
+      document.getElementById("loginProfesorForm").classList.toggle("active", name === "login-profesor");
+      document.getElementById("registerForm").classList.toggle("active", name === "register");
+      showAuthError("");
+    }
+
+    function notaClass(n) {
+      if (n >= 70) return "alta";
+      if (n >= 50) return "media";
+      return "baja";
+    }
+
+    function formatDate(iso) {
+      if (!iso) return "—";
+      try {
+        return new Date(iso).toLocaleString("es-BO", { dateStyle: "short", timeStyle: "short" });
+      } catch {
+        return iso;
+      }
+    }
+
+    function mountProfessorExercises() {
+      const mount = document.getElementById("profExercisesMount");
+      const admin = document.getElementById("adminView");
+      if (!mount || !admin) return;
+      admin.hidden = false;
+      admin.classList.add("prof-view");
+      admin.classList.remove("view");
+      admin.id = "exercisesView";
+      mount.appendChild(admin);
+    }
+
+    function showApp(user) {
+      state.user = user;
+      document.getElementById("authScreen").classList.add("app-hidden");
+      const isProf = user.role === "profesor";
+      document.getElementById("studentShell").classList.toggle("app-hidden", isProf);
+      document.getElementById("professorShell").classList.toggle("app-hidden", !isProf);
+      if (isProf) {
+        document.getElementById("profUserChip").textContent = `Profesor: ${user.fullName}`;
+        mountProfessorExercises();
+      } else {
+        document.getElementById("stuUserChip").textContent = `Estudiante: ${user.fullName}`;
+        document.getElementById("sessionInfo").textContent = `${user.fullName} (${user.username})`;
+      }
+    }
+
+    function restoreAdminToStudentShell() {
+      const admin = document.getElementById("exercisesView") || document.getElementById("adminView");
+      const library = document.getElementById("libraryView");
+      if (!admin || !library || library.parentElement.contains(admin)) return;
+      admin.id = "adminView";
+      admin.hidden = true;
+      admin.setAttribute("aria-hidden", "true");
+      admin.classList.remove("prof-view", "active");
+      admin.classList.add("view");
+      library.parentElement.insertBefore(admin, library);
+    }
+
+    function showLogin() {
+      state.user = null;
+      restoreAdminToStudentShell();
+      document.getElementById("studentShell").classList.add("app-hidden");
+      document.getElementById("professorShell").classList.add("app-hidden");
+      document.getElementById("authScreen").classList.remove("app-hidden");
+      setAuthForm("login-estudiante");
+    }
+
+    async function bootstrapSession() {
+      try {
+        const { user } = await api("/me");
+        showApp(user);
+        await loadFromServer();
+        renderAll();
+      } catch {
+        showLogin();
+      }
+    }
+
+    async function loadFromServer() {
+      const { exercises } = await api("/exercises");
+      if (exercises.length) {
+        state.exercises = exercises;
+      } else {
+        state.exercises = generateExercises();
+        if (state.user?.role === "profesor") await syncExercisesToDb();
+      }
+      state.selectedId = state.exercises[0]?.id || null;
+      if (state.user?.role === "estudiante") {
+        const { progress } = await api("/progress");
+        state.progress = progress;
+      } else {
+        state.progress = {};
+      }
+    }
+
+    async function syncExercisesToDb() {
+      await api("/exercises/bulk", { method: "POST", body: { exercises: state.exercises } });
+      document.getElementById("adminStatus").textContent = `${state.exercises.length} ejercicios en la base de datos.`;
+    }
+
+    async function loadProfessorReports() {
+      if (state.user?.role !== "profesor") return;
+      try {
+        const { students, totalExercises } = await api("/students");
+        document.getElementById("profStatStudents").textContent = students.length;
+        document.getElementById("profStatExercises").textContent = totalExercises;
+        const avg = students.length
+          ? Math.round(students.reduce((a, s) => a + s.nota, 0) / students.length)
+          : 0;
+        document.getElementById("profStatAvg").textContent = `${avg}%`;
+
+        const gradesBody = document.getElementById("gradesTableBody");
+        if (!students.length) {
+          gradesBody.innerHTML = `<tr><td colspan="10">Sin estudiantes registrados.</td></tr>`;
+        } else {
+          gradesBody.innerHTML = students.map(s => `<tr data-student-id="${s.id}" tabindex="0">
+            <td>${s.studentCode || "—"}</td>
+            <td>${s.username}</td>
+            <td>${s.fullName}</td>
+            <td>${s.career || "—"}</td>
+            <td>${s.answered}</td>
+            <td>${s.correctCount}</td>
+            <td>${s.incorrect}</td>
+            <td>${s.pending}</td>
+            <td>${s.scorePercent}%</td>
+            <td><span class="nota-pill ${notaClass(s.nota)}">${s.nota}</span></td>
+          </tr>`).join("");
+          gradesBody.querySelectorAll("[data-student-id]").forEach(row => {
+            row.addEventListener("click", () => loadStudentDetail(Number(row.dataset.studentId), row));
+          });
+        }
+
+        const regBody = document.getElementById("registrationTableBody");
+        regBody.innerHTML = students.length
+          ? students.map(s => `<tr>
+              <td>${formatDate(s.createdAt)}</td>
+              <td>${s.studentCode || "—"}</td>
+              <td>${s.username}</td>
+              <td>${s.fullName}</td>
+              <td>${s.email || "—"}</td>
+              <td>${s.career || "—"}</td>
+            </tr>`).join("")
+          : `<tr><td colspan="6">Sin estudiantes registrados.</td></tr>`;
+      } catch (error) {
+        document.getElementById("gradesTableBody").innerHTML = `<tr><td colspan="10">${error.message}</td></tr>`;
+        document.getElementById("registrationTableBody").innerHTML = `<tr><td colspan="6">${error.message}</td></tr>`;
+      }
+    }
+
+    async function loadStudentDetail(studentId, rowEl) {
+      try {
+        const { student, attempts, summary } = await api(`/students/${studentId}/detail`);
+        document.querySelectorAll("#gradesTableBody tr[data-student-id]").forEach(r => r.classList.remove("selected"));
+        if (rowEl) rowEl.classList.add("selected");
+        document.getElementById("detailStudentName").textContent =
+          `${student.fullName} (${student.username})`;
+        document.getElementById("detailSummary").textContent =
+          `Resueltos: ${summary.answered} | Correctos: ${summary.correctCount} | Incorrectos: ${summary.incorrect} | Pendientes: ${summary.pending} | Nota: ${summary.nota}%`;
+        const tbody = document.getElementById("attemptsTableBody");
+        tbody.innerHTML = attempts.length
+          ? attempts.map(a => `<tr>
+              <td>${a.title || a.exerciseId}</td>
+              <td>${a.category || "—"}</td>
+              <td>${a.type || "—"}</td>
+              <td>${a.answer || "—"}</td>
+              <td>${a.correct ? "Correcto" : "Revisar"}</td>
+              <td>${formatDate(a.answeredAt)}</td>
+            </tr>`).join("")
+          : `<tr><td colspan="6">Este estudiante aun no tiene respuestas registradas.</td></tr>`;
+        document.getElementById("studentDetailPanel").hidden = false;
+        document.getElementById("studentDetailPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    function money(n) {
+      return new Intl.NumberFormat("es-BO", { style: "currency", currency: "BOB", maximumFractionDigits: 0 }).format(n);
+    }
+
+    function normalize(value) {
+      return String(value ?? "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    function makeId(prefix, i) {
+      return `${prefix}-${String(i).padStart(3, "0")}`;
+    }
+
+    function table(rows) {
+      return rows;
+    }
+
+    function generateExercises() {
+      const list = [];
+      let n = 1;
+
+      partidaMap.forEach((p, i) => {
+        list.push({
+          id: makeId("cla", n++),
+          title: `Clasifique la partida ${p.code}`,
+          category: "Clasificador presupuestario",
+          type: "Clasificacion",
+          level: i < 6 ? "Basico" : "Intermedio",
+          entity: entities[i % entities.length],
+          prompt: `Determine a que grupo del clasificador presupuestario pertenece la partida ${p.code} - ${p.name}. Responda con el codigo del grupo.`,
+          rows: table([{ Partida: p.code, Descripcion: p.name, Requerimiento: "Grupo presupuestario" }]),
+          answer: p.group,
+          justification: `La partida ${p.code} corresponde al grupo ${p.group} segun la naturaleza del gasto: ${p.name}.`
+        });
+      });
+
+      classifierRows.forEach((row, i) => {
+        list.push({
+          id: makeId("grp", n++),
+          title: `Reconocimiento del grupo ${row[0]}`,
+          category: "Clasificador presupuestario",
+          type: "Clasificacion",
+          level: "Basico",
+          entity: entities[i % entities.length],
+          prompt: `Un comprobante menciona: "${row[2]}". Indique el grupo presupuestario que se debe usar.`,
+          rows: table([{ Descripcion: row[2], Grupo: "?" }]),
+          answer: row[0],
+          justification: `Ese concepto pertenece a ${row[1]}, grupo ${row[0]}.`
+        });
+      });
+
+      for (let i = 0; i < 32; i++) {
+        const p = partidaMap[i % partidaMap.length];
+        const amount = 4200 + i * 1370;
+        const entity = entities[i % entities.length];
+        list.push({
+          id: makeId("par", n++),
+          title: `Asignacion presupuestaria ${p.name}`,
+          category: "Partidas presupuestarias",
+          type: "Calculo",
+          level: i % 3 === 0 ? "Intermedio" : "Basico",
+          entity,
+          prompt: `${entity} formula su POA y requiere registrar ${money(amount)} para "${p.name}". Escriba el codigo de partida que corresponde.`,
+          rows: table([{ Concepto: p.name, Monto: money(amount), Gestion: "2022", Respuesta: "Codigo de partida" }]),
+          answer: p.code,
+          justification: `La naturaleza del gasto es ${p.name}; por tanto se utiliza la partida ${p.code}.`
+        });
+      }
+
+      const debeHaber = [
+        ["Se deposita coparticipacion tributaria en banco", "Debe", "Banco aumenta; los activos aumentan por el Debe."],
+        ["Se reconoce recurso por IDH devengado", "Haber", "Los ingresos o recursos aumentan por el Haber."],
+        ["Se compra equipo de computacion al contado", "Debe", "El activo fijo aumenta por el Debe."],
+        ["Se paga combustible con cheque", "Haber", "Banco disminuye y las disminuciones de activo van al Haber."],
+        ["Se devenga servicio de internet pendiente de pago", "Haber", "La cuenta por pagar aumenta por el Haber."],
+        ["Se registra gasto por mantenimiento", "Debe", "Los gastos aumentan por el Debe."],
+        ["Se recibe transferencia de capital", "Haber", "Los recursos aumentan por el Haber."],
+        ["Se cancela una cuenta por pagar", "Debe", "El pasivo disminuye por el Debe."]
+      ];
+      for (let i = 0; i < 40; i++) {
+        const item = debeHaber[i % debeHaber.length];
+        list.push({
+          id: makeId("dh", n++),
+          title: `Debe o Haber ${i + 1}`,
+          category: "Debe y haber",
+          type: "Asiento",
+          level: i > 20 ? "Intermedio" : "Basico",
+          entity: entities[i % entities.length],
+          prompt: `${item[0]}. Responda si el movimiento principal va en Debe o Haber.`,
+          rows: table([{ Operacion: item[0], Pregunta: "Debe/Haber" }]),
+          answer: item[1],
+          justification: item[2]
+        });
+      }
+
+      for (let i = 0; i < 24; i++) {
+        const amount = 15000 + i * 2500;
+        const source = i % 2 === 0 ? "IDH" : "Coparticipacion tributaria";
+        const code = source === "IDH" ? "19212" : "19211";
+        list.push({
+          id: makeId("ing", n++),
+          title: `Ingreso por ${source}`,
+          category: "Ingresos",
+          type: "Asiento",
+          level: i % 4 === 0 ? "Intermedio" : "Basico",
+          entity: "Gobierno Autonomo Municipal de Villa Libertad",
+          prompt: `Villa Libertad percibe ${money(amount)} por ${source}. Para el asiento simplificado indique la cuenta que se acredita: Banco o Recursos.`,
+          rows: table([{ Fuente: source, Rubro: code, Importe: money(amount), Gestion: "2022" }]),
+          answer: "Recursos",
+          justification: `En el ingreso, Banco se debita por el aumento de activo y Recursos por ${source} se acredita. Rubro referencial: ${code}.`
+        });
+      }
+
+      for (let i = 0; i < 24; i++) {
+        const p = partidaMap[(i + 4) % partidaMap.length];
+        const amount = 6200 + i * 1800;
+        const paid = i % 2 === 0;
+        list.push({
+          id: makeId("egr", n++),
+          title: `Egreso por ${p.name}`,
+          category: "Egresos",
+          type: "Asiento",
+          level: paid ? "Basico" : "Intermedio",
+          entity: entities[(i + 2) % entities.length],
+          prompt: `Se devenga ${money(amount)} por ${p.name}${paid ? " y se paga al contado" : " y queda pendiente de pago"}. Indique la cuenta del Haber: Banco o Cuentas por pagar.`,
+          rows: table([{ Partida: p.code, Concepto: p.name, Importe: money(amount), Estado: paid ? "Pagado" : "Devengado pendiente" }]),
+          answer: paid ? "Banco" : "Cuentas por pagar",
+          justification: paid ? "Si se paga, Banco disminuye y se acredita." : "Si queda pendiente, nace un pasivo y se acredita Cuentas por pagar."
+        });
+      }
+
+      for (let i = 0; i < 24; i++) {
+        const from = partidaMap[(i + 1) % partidaMap.length];
+        const to = partidaMap[(i + 7) % partidaMap.length];
+        const original = 50000 + i * 3000;
+        const traspaso = 4000 + i * 500;
+        list.push({
+          id: makeId("tra", n++),
+          title: `Traspaso presupuestario ${i + 1}`,
+          category: "Traspasos",
+          type: "Calculo",
+          level: i % 2 ? "Intermedio" : "Basico",
+          entity: "Gobierno Autonomo Municipal de Villa Libertad",
+          prompt: `Se requiere aumentar la partida ${to.code} ${to.name} con recursos de ${from.code} ${from.name}. El credito inicial de la partida que disminuye es ${money(original)} y el traspaso solicitado es ${money(traspaso)}. Indique el nuevo saldo de la partida que disminuye.`,
+          rows: table([{ Disminuye: `${from.code} ${from.name}`, Aumenta: `${to.code} ${to.name}`, CreditoInicial: money(original), Traspaso: money(traspaso) }]),
+          answer: String(original - traspaso),
+          justification: `Nuevo saldo = credito inicial ${original} - traspaso ${traspaso} = ${original - traspaso}. No se excede el techo total, solo se redistribuye.`
+        });
+      }
+
+      for (let i = 0; i < 20; i++) {
+        const [prog, progName, project, activity, actName] = programs[i % programs.length];
+        list.push({
+          id: makeId("ppa", n++),
+          title: `Programa proyecto actividad ${i + 1}`,
+          category: "Programa proyecto actividad",
+          type: "Clasificacion",
+          level: i % 3 === 2 ? "Intermedio" : "Basico",
+          entity: entities[i % entities.length],
+          prompt: `Ubique la actividad "${actName}" dentro de la estructura programatica. Responda con el codigo de programa.`,
+          rows: table([{ Programa: prog, NombrePrograma: progName, Proyecto: project, Actividad: activity, ActividadNombre: actName }]),
+          answer: prog,
+          justification: `La actividad pertenece al programa ${prog} - ${progName}, proyecto ${project}, actividad ${activity}.`
+        });
+      }
+
+      for (let i = 0; i < 18; i++) {
+        const bank = 90000 + i * 5500;
+        const equipment = 35000 + i * 2300;
+        const payables = 22000 + i * 1200;
+        const equity = bank + equipment - payables;
+        list.push({
+          id: makeId("bal", n++),
+          title: `Balance general simplificado ${i + 1}`,
+          category: "Balance general",
+          type: "Calculo",
+          level: i % 2 ? "Intermedio" : "Basico",
+          entity: entities[(i + 3) % entities.length],
+          prompt: `Con los saldos dados, calcule el patrimonio institucional. Responda solo el importe en numeros.`,
+          rows: table([{ Banco: money(bank), Equipo: money(equipment), "Cuentas por pagar": money(payables), Formula: "Activo - Pasivo" }]),
+          answer: String(equity),
+          justification: `Patrimonio = Activos (${bank + equipment}) - Pasivos (${payables}) = ${equity}.`
+        });
+      }
+
+      for (let i = 0; i < 24; i++) {
+        const idh = 80000 + i * 3200;
+        const salud = Math.round(idh * .35);
+        list.push({
+          id: makeId("vl", n++),
+          title: `Villa Libertad 2022 IDH ${i + 1}`,
+          category: "Villa Libertad 2022",
+          type: "Caso",
+          level: i % 3 === 0 ? "Avanzado" : "Intermedio",
+          entity: "Gobierno Autonomo Municipal de Villa Libertad",
+          prompt: `Caso Villa Libertad gestion 2022: se redistribuye IDH de ${money(idh)}. La directriz interna asigna 35% a salud, 25% a educacion, 20% a saneamiento y 20% a seguridad ciudadana. Calcule el importe para salud.`,
+          rows: table([{ Recurso: "IDH", Total: money(idh), Salud: "35%", Educacion: "25%", Saneamiento: "20%", Seguridad: "20%" }]),
+          answer: String(salud),
+          justification: `Salud recibe 35% de ${idh}: ${idh} x 0.35 = ${salud}.`
+        });
+      }
+
+      for (let i = 0; i < 16; i++) {
+        const useSigep = i % 2 === 0;
+        list.push({
+          id: makeId("tic", n++),
+          title: `SIGEP y TIC ${i + 1}`,
+          category: "SIGEP y TIC",
+          type: "Caso",
+          level: "Intermedio",
+          entity: "INCOS El Alto",
+          prompt: `${useSigep ? "Un docente prepara una simulacion de compromiso, devengado y pago en SIGEP." : "Un curso usa Moodle para entregar un caso de presupuesto y recibir retroalimentacion."} Indique la herramienta central: SIGEP o Moodle.`,
+          rows: table([{ Situacion: useSigep ? "Registro de ejecucion presupuestaria" : "Aula virtual y evaluacion", Herramienta: "?" }]),
+          answer: useSigep ? "SIGEP" : "Moodle",
+          justification: useSigep ? "SIGEP se relaciona con la gestion publica y registros financieros." : "Moodle se utiliza para aula virtual, cuestionarios y retroalimentacion."
+        });
+      }
+
+      for (let i = 0; i < 18; i++) {
+        const amount = 12000 + i * 1750;
+        const reverse = i % 2 === 0;
+        list.push({
+          id: makeId("int", n++),
+          title: `Contabilidad intermedia al reves ${i + 1}`,
+          category: "Contabilidad intermedia",
+          type: "Asiento",
+          level: "Avanzado",
+          entity: entities[(i + 5) % entities.length],
+          prompt: reverse
+            ? `Ejercicio al reves: si el Haber fue Banco por ${money(amount)} en una compra de materiales, indique la cuenta principal del Debe.`
+            : `Ejercicio al reves: si el Debe fue Banco por ${money(amount)} por ingreso de transferencia, indique la cuenta principal del Haber.`,
+          rows: table([{ Dato: reverse ? "Haber Banco" : "Debe Banco", Importe: money(amount), Pregunta: reverse ? "Cuenta del Debe" : "Cuenta del Haber" }]),
+          answer: reverse ? "Materiales y suministros" : "Recursos",
+          justification: reverse ? "Si Banco se acredita por pago, el gasto o material adquirido se debita." : "Si Banco se debita por ingreso, el recurso se acredita."
+        });
+      }
+
+      return list;
+    }
+
+    async function saveExercises() {
+      if (state.user?.role === "profesor") {
+        await syncExercisesToDb();
+      }
+      renderAll();
+    }
+
+    async function saveProgressEntry(exerciseId, answer, correct) {
+      if (state.user?.role !== "estudiante") return;
+      await api("/progress", {
+        method: "POST",
+        body: { exerciseId, answer, correct }
+      });
+      renderStats();
+    }
+
+    function renderSelects() {
+      const cat = document.getElementById("categoryFilter");
+      const formCat = document.getElementById("formCategory");
+      if (cat) {
+        cat.innerHTML = `<option value="">Todas</option>` + categories.map(c => `<option>${c}</option>`).join("");
+      }
+      if (formCat) {
+        formCat.innerHTML = categories.map(c => `<option>${c}</option>`).join("");
+      }
+    }
+
+    function on(id, event, handler) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener(event, handler);
+    }
+
+    function applyFilters() {
+      const q = normalize(document.getElementById("search").value);
+      const cat = document.getElementById("categoryFilter").value;
+      const type = document.getElementById("typeFilter").value;
+      const level = document.getElementById("levelFilter").value;
+      state.filtered = state.exercises.filter(ex => {
+        const haystack = normalize(`${ex.title} ${ex.category} ${ex.type} ${ex.level} ${ex.entity} ${ex.prompt}`);
+        return (!q || haystack.includes(q)) && (!cat || ex.category === cat) && (!type || ex.type === type) && (!level || ex.level === level);
+      });
+      if (!state.filtered.find(ex => ex.id === state.selectedId)) {
+        state.selectedId = state.filtered[0]?.id || null;
+      }
+    }
+
+    function renderList() {
+      applyFilters();
+      const list = document.getElementById("exerciseList");
+      document.getElementById("listCount").textContent = `${state.filtered.length} resultados`;
+      if (!state.filtered.length) {
+        list.innerHTML = `<div class="empty">No hay ejercicios con esos filtros.</div>`;
+        return;
+      }
+      list.innerHTML = state.filtered.map(ex => {
+        const done = state.progress[ex.id];
+        return `<button class="exercise-item ${ex.id === state.selectedId ? "active" : ""}" data-id="${ex.id}" type="button">
+          <strong>${ex.title}</strong>
+          <span class="small">${ex.entity}</span>
+          <span class="meta">
+            <span class="pill">${ex.category}</span>
+            <span class="pill">${ex.type}</span>
+            <span class="pill ${ex.level === "Avanzado" ? "accent" : ex.level === "Intermedio" ? "warn" : "good"}">${ex.level}</span>
+            ${done ? `<span class="pill ${done.correct ? "good" : "warn"}">${done.correct ? "Correcto" : "Revisar"}</span>` : ""}
+          </span>
+        </button>`;
+      }).join("");
+      list.querySelectorAll("button").forEach(btn => btn.addEventListener("click", () => {
+        state.selectedId = btn.dataset.id;
+        renderList();
+        renderExercise();
+      }));
+    }
+
+    function renderRows(rows) {
+      if (!rows || !rows.length) return "";
+      const heads = Object.keys(rows[0]);
+      return `<div class="data-grid"><table><thead><tr>${heads.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(row => `<tr>${heads.map(h => `<td>${row[h]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    }
+
+    function renderExercise() {
+      const card = document.getElementById("exerciseCard");
+      const ex = state.exercises.find(item => item.id === state.selectedId);
+      if (!ex) {
+        card.innerHTML = `<div class="empty">Seleccione un ejercicio para comenzar.</div>`;
+        return;
+      }
+      const previous = state.progress[ex.id];
+      card.innerHTML = `
+        <div class="meta">
+          <span class="pill">${ex.category}</span>
+          <span class="pill">${ex.type}</span>
+          <span class="pill ${ex.level === "Avanzado" ? "accent" : ex.level === "Intermedio" ? "warn" : "good"}">${ex.level}</span>
+        </div>
+        <h2>${ex.title}</h2>
+        <p class="small">${ex.entity}</p>
+        <div class="prompt">${ex.prompt}</div>
+        ${renderRows(ex.rows)}
+        <div class="answer-grid">
+          <div class="field">
+            <label for="studentAnswer">Respuesta</label>
+            <input id="studentAnswer" placeholder="Escriba su respuesta" value="${previous?.answer || ""}">
+          </div>
+          <button class="btn primary" id="checkAnswer" type="button">Verificar</button>
+        </div>
+        <div id="feedback" class="feedback ${previous ? "show " + (previous.correct ? "ok" : "no") : ""}">
+          ${previous ? feedbackHtml(ex, previous.answer, previous.correct) : ""}
+        </div>
+      `;
+      document.getElementById("checkAnswer").addEventListener("click", async () => {
+        const answer = document.getElementById("studentAnswer").value;
+        const correct = isCorrect(answer, ex.answer);
+        state.progress[ex.id] = { answer, correct, at: new Date().toISOString() };
+        try {
+          await saveProgressEntry(ex.id, answer, correct);
+        } catch (error) {
+          alert(error.message);
+        }
+        renderList();
+        const fb = document.getElementById("feedback");
+        fb.className = `feedback show ${correct ? "ok" : "no"}`;
+        fb.innerHTML = feedbackHtml(ex, answer, correct);
+      });
+    }
+
+    function isCorrect(answer, expected) {
+      const a = normalize(answer).replace(/bs\.?|bob|\s/g, "");
+      const e = normalize(expected).replace(/bs\.?|bob|\s/g, "");
+      const an = Number(a.replace(",", "."));
+      const en = Number(e.replace(",", "."));
+      if (!Number.isNaN(an) && !Number.isNaN(en)) return Math.abs(an - en) < .01;
+      return a === e;
+    }
+
+    function feedbackHtml(ex, answer, correct) {
+      return `<strong>${correct ? "Correcto." : "Revise el criterio."}</strong>
+        <p style="margin:6px 0 0">Respuesta esperada: <strong>${ex.answer}</strong></p>
+        <p class="small" style="margin:6px 0 0">${ex.justification || "Compare la naturaleza economica de la operacion con el clasificador."}</p>`;
+    }
+
+    function renderStats() {
+      const entries = Object.values(state.progress);
+      const done = entries.length;
+      const ok = entries.filter(x => x.correct).length;
+      document.getElementById("statTotal").textContent = state.exercises.length;
+      document.getElementById("statDone").textContent = done;
+      document.getElementById("statScore").textContent = done ? `${Math.round(ok * 100 / done)}%` : "0%";
+    }
+
+    function renderAdminList() {
+      const box = document.getElementById("adminList");
+      const sample = state.exercises.slice(0, 80);
+      box.innerHTML = sample.map(ex => `<div class="summary-row">
+        <div>
+          <strong>${ex.title}</strong>
+          <p class="small">${ex.category} - ${ex.type} - ${ex.level}</p>
+        </div>
+        <div class="actions">
+          <button class="btn iconbtn" data-edit="${ex.id}" title="Editar" type="button">Ed</button>
+          <button class="btn iconbtn danger" data-delete="${ex.id}" title="Eliminar" type="button">X</button>
+        </div>
+      </div>`).join("") + (state.exercises.length > sample.length ? `<p class="small">Mostrando 80 de ${state.exercises.length}. Use exportar para revisar todo el banco.</p>` : "");
+      box.querySelectorAll("[data-edit]").forEach(btn => btn.addEventListener("click", () => fillForm(btn.dataset.edit)));
+      box.querySelectorAll("[data-delete]").forEach(btn => btn.addEventListener("click", () => deleteExercise(btn.dataset.delete)));
+    }
+
+    function fillForm(id) {
+      const ex = state.exercises.find(item => item.id === id);
+      if (!ex) return;
+      document.getElementById("editId").value = ex.id;
+      document.getElementById("formTitle").value = ex.title;
+      document.getElementById("formCategory").value = ex.category;
+      document.getElementById("formType").value = ex.type;
+      document.getElementById("formLevel").value = ex.level;
+      document.getElementById("formEntity").value = ex.entity;
+      document.getElementById("formPrompt").value = ex.prompt;
+      document.getElementById("formAnswer").value = ex.answer;
+      document.getElementById("formJustification").value = ex.justification || "";
+      document.getElementById("formRows").value = ex.rows ? JSON.stringify(ex.rows, null, 2) : "";
+      document.getElementById("formTitle").focus();
+    }
+
+    function clearForm() {
+      document.getElementById("exerciseForm").reset();
+      document.getElementById("editId").value = "";
+      document.getElementById("formCategory").value = categories[0];
+    }
+
+    async function deleteExercise(id) {
+      if (!confirm("Eliminar este ejercicio?")) return;
+      try {
+        await api(`/exercises/${id}`, { method: "DELETE" });
+        state.exercises = state.exercises.filter(ex => ex.id !== id);
+        delete state.progress[id];
+        renderAll();
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    function renderAll() {
+      if (state.user?.role === "profesor") {
+        renderAdminList();
+        loadProfessorReports();
+        return;
+      }
+      renderStats();
+      renderList();
+      renderExercise();
+    }
+
+    function switchProfTab(btn) {
+      document.querySelectorAll(".prof-tab").forEach(t => t.setAttribute("aria-selected", String(t === btn)));
+      document.querySelectorAll(".prof-view").forEach(v => v.classList.remove("active"));
+      document.getElementById(`${btn.dataset.view}View`).classList.add("active");
+    }
+
+    function switchStuTab(btn) {
+      document.querySelectorAll(".stu-tab").forEach(t => t.setAttribute("aria-selected", String(t === btn)));
+      document.querySelectorAll("#studentShell .view").forEach(v => v.classList.remove("active"));
+      document.getElementById(`${btn.dataset.view}View`).classList.add("active");
+    }
+
+    function download(filename, text, type) {
+      const blob = new Blob([text], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function toCsv(rows) {
+      const heads = ["id", "title", "category", "type", "level", "entity", "prompt", "answer", "justification"];
+      const escape = value => `"${String(value ?? "").replace(/"/g, '""')}"`;
+      return [heads.join(","), ...rows.map(row => heads.map(h => escape(row[h])).join(","))].join("\n");
+    }
+
+    async function supabaseRequest(path, options = {}) {
+      const config = JSON.parse(localStorage.getItem(CONFIG_KEY) || "{}");
+      if (!config.url || !config.key) throw new Error("Falta URL o anon key de Supabase.");
+      const response = await fetch(`${config.url.replace(/\/$/, "")}/rest/v1/${path}`, {
+        ...options,
+        headers: {
+          apikey: config.key,
+          Authorization: `Bearer ${config.key}`,
+          "Content-Type": "application/json",
+          ...(options.headers || {})
+        }
+      });
+      if (!response.ok) throw new Error(await response.text());
+      return response.status === 204 ? null : response.json();
+    }
+
+    function wireEvents() {
+      document.querySelectorAll(".stu-tab").forEach(btn => btn.addEventListener("click", () => switchStuTab(btn)));
+      document.querySelectorAll(".prof-tab").forEach(btn => btn.addEventListener("click", () => switchProfTab(btn)));
+
+      ["search", "categoryFilter", "typeFilter", "levelFilter"].forEach(id => {
+        on(id, "input", () => {
+          renderList();
+          renderExercise();
+        });
+      });
+
+      on("startRandom", "click", () => {
+        const pool = state.filtered.length ? state.filtered : state.exercises;
+        state.selectedId = pool[Math.floor(Math.random() * pool.length)].id;
+        document.querySelector('.stu-tab[data-view="student"]')?.click();
+        renderList();
+        renderExercise();
+        document.getElementById("exerciseCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      on("syncDb", "click", async () => {
+        try {
+          await syncExercisesToDb();
+        } catch (error) {
+          const status = document.getElementById("adminStatus");
+          if (status) status.textContent = error.message;
+        }
+      });
+
+      document.querySelectorAll("[data-auth-tab]").forEach(btn => btn.addEventListener("click", () => setAuthForm(btn.dataset.authTab)));
+      document.getElementById("goRegister").addEventListener("click", () => setAuthForm("register"));
+      document.getElementById("backToLogin").addEventListener("click", () => setAuthForm("login-estudiante"));
+
+      document.getElementById("loginEstudianteForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        try {
+          const { user } = await api("/login", {
+            method: "POST",
+            body: {
+              username: document.getElementById("loginUserEst").value,
+              password: document.getElementById("loginPassEst").value,
+              role: "estudiante"
+            }
+          });
+          showApp(user);
+          await loadFromServer();
+          renderAll();
+        } catch (error) {
+          showAuthError(error.message);
+        }
+      });
+
+      document.getElementById("loginProfesorForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        try {
+          const { user } = await api("/login", {
+            method: "POST",
+            body: {
+              username: document.getElementById("loginUserProf").value,
+              password: document.getElementById("loginPassProf").value,
+              role: "profesor"
+            }
+          });
+          showApp(user);
+          await loadFromServer();
+          renderAll();
+        } catch (error) {
+          showAuthError(error.message);
+        }
+      });
+
+      document.getElementById("registerForm").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        try {
+          const { user } = await api("/register", {
+            method: "POST",
+            body: {
+              username: document.getElementById("regUser").value,
+              password: document.getElementById("regPass").value,
+              fullName: document.getElementById("regName").value,
+              studentCode: document.getElementById("regCode").value,
+              career: document.getElementById("regCareer").value,
+              email: document.getElementById("regEmail").value
+            }
+          });
+          showApp(user);
+          await loadFromServer();
+          renderAll();
+        } catch (error) {
+          showAuthError(error.message);
+        }
+      });
+
+      document.querySelectorAll(".stu-logout, .prof-logout").forEach(btn => btn.addEventListener("click", async () => {
+        await api("/logout", { method: "POST" });
+        showLogin();
+      }));
+
+      document.querySelectorAll(".stu-menu").forEach(btn => btn.addEventListener("click", () => {
+        document.querySelector(".stu-nav")?.classList.toggle("collapsed");
+      }));
+      document.querySelectorAll(".prof-menu").forEach(btn => btn.addEventListener("click", () => {
+        document.querySelector(".prof-nav")?.classList.toggle("collapsed");
+      }));
+
+      document.getElementById("refreshReports")?.addEventListener("click", () => loadProfessorReports());
+
+      on("exerciseForm", "submit", async (event) => {
+        event.preventDefault();
+        let rows = [];
+        const rawRows = document.getElementById("formRows").value.trim();
+        if (rawRows) {
+          try { rows = JSON.parse(rawRows); }
+          catch (error) { alert("La tabla opcional debe ser JSON valido."); return; }
+        }
+        const id = document.getElementById("editId").value || `custom-${Date.now()}`;
+        const ex = {
+          id,
+          title: document.getElementById("formTitle").value.trim(),
+          category: document.getElementById("formCategory").value,
+          type: document.getElementById("formType").value,
+          level: document.getElementById("formLevel").value,
+          entity: document.getElementById("formEntity").value.trim() || "Entidad publica",
+          prompt: document.getElementById("formPrompt").value.trim(),
+          answer: document.getElementById("formAnswer").value.trim(),
+          justification: document.getElementById("formJustification").value.trim(),
+          rows
+        };
+        const index = state.exercises.findIndex(item => item.id === id);
+        if (index >= 0) state.exercises[index] = ex;
+        else state.exercises.unshift(ex);
+        state.selectedId = id;
+        try {
+          await api("/exercises", { method: "POST", body: ex });
+          clearForm();
+          await saveExercises();
+          document.getElementById("adminStatus").textContent = "Ejercicio guardado en la base de datos.";
+        } catch (error) {
+          document.getElementById("adminStatus").textContent = error.message;
+        }
+      });
+
+      on("clearForm", "click", clearForm);
+      on("exportJson", "click", () => download("ejercicios-contabilidad-gubernamental.json", JSON.stringify(state.exercises, null, 2), "application/json"));
+      on("exportCsv", "click", () => download("ejercicios-contabilidad-gubernamental.csv", toCsv(state.exercises), "text/csv;charset=utf-8"));
+      on("importFile", "change", async (event) => {
+        const file = event.target.files[0];
+        if (!file) return;
+        const data = JSON.parse(await file.text());
+        if (!Array.isArray(data)) { alert("El JSON debe ser una lista de ejercicios."); return; }
+        state.exercises = data;
+        state.selectedId = state.exercises[0]?.id || null;
+        await saveExercises();
+        document.getElementById("adminStatus").textContent = "Importacion guardada en la base de datos.";
+      });
+
+      document.getElementById("saveConfig")?.addEventListener("click", () => {
+        localStorage.setItem(CONFIG_KEY, JSON.stringify({
+          url: document.getElementById("supabaseUrl").value.trim(),
+          key: document.getElementById("supabaseKey").value.trim()
+        }));
+        document.getElementById("adminStatus").textContent = "Configuracion Supabase guardada.";
+      });
+
+      document.getElementById("syncUp")?.addEventListener("click", async () => {
+        try {
+          const payload = state.exercises.map(ex => ({
+            id: ex.id,
+            title: ex.title,
+            category: ex.category,
+            type: ex.type,
+            level: ex.level,
+            payload: ex
+          }));
+          await supabaseRequest("exercises?on_conflict=id", {
+            method: "POST",
+            headers: { Prefer: "resolution=merge-duplicates" },
+            body: JSON.stringify(payload)
+          });
+          document.getElementById("adminStatus").textContent = "Ejercicios subidos a Supabase.";
+        } catch (error) {
+          document.getElementById("adminStatus").textContent = `Error Supabase: ${error.message}`;
+        }
+      });
+
+      document.getElementById("syncDown")?.addEventListener("click", async () => {
+        try {
+          const data = await supabaseRequest("exercises?select=payload&order=title.asc");
+          state.exercises = data.map(row => row.payload);
+          state.selectedId = state.exercises[0]?.id || null;
+          saveExercises();
+          document.getElementById("adminStatus").textContent = "Ejercicios descargados desde Supabase.";
+        } catch (error) {
+          document.getElementById("adminStatus").textContent = `Error Supabase: ${error.message}`;
+        }
+      });
+    }
+
+    try {
+      renderSelects();
+      wireEvents();
+      bootstrapSession();
+    } catch (error) {
+      console.error(error);
+      const box = document.getElementById("authError");
+      if (box) {
+        box.textContent = "Error al iniciar la aplicacion: " + error.message;
+        box.classList.add("show");
+      }
+    }
+  </script>
+</body>
+</html>

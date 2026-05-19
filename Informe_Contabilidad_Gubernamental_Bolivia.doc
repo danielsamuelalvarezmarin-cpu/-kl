@@ -1,0 +1,181 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+<head>
+<meta charset="utf-8">
+<title>Informe Contabilidad Gubernamental Bolivia</title>
+<style>
+body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.5; margin: 2cm; }
+h1 { font-size: 22pt; color: #1f7a5c; border-bottom: 2px solid #1f7a5c; padding-bottom: 6px; }
+h2 { font-size: 16pt; color: #0d5f84; margin-top: 24px; }
+h3 { font-size: 13pt; color: #333; }
+.cover { text-align: center; margin-bottom: 48px; }
+.cover h1 { border: none; font-size: 28pt; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+th, td { border: 1px solid #999; padding: 8px; text-align: left; }
+th { background: #eef5f0; font-weight: bold; }
+ul { margin: 8px 0; }
+.pagebreak { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+<h1>INFORME TÉCNICO</h1>
+<p style="font-size:16pt;"><strong>Simulador Web de Ejercicios</strong><br>Contabilidad Gubernamental Bolivia</p>
+<p>INCOS El Alto — Plataforma bimodal con base de datos SQLite</p>
+<p><em>Fecha: 18 de mayo de 2026</em></p>
+</div>
+
+<h1>1. Resumen ejecutivo</h1>
+<p>El presente informe documenta el sistema web desarrollado para la práctica de <strong>Contabilidad Gubernamental en Bolivia</strong>. La aplicación permite a los estudiantes resolver ejercicios sobre presupuesto público, clasificadores presupuestarios, partidas, debe y haber, ingresos, egresos, traspasos y casos como Villa Libertad 2022, mientras el profesor supervisa notas, el registro de alumnos y la gestión del banco de ejercicios.</p>
+<p>La solución combina una interfaz web responsive (HTML, CSS y JavaScript), un servidor <strong>Node.js con Express</strong> y una base de datos <strong>SQLite</strong> (archivo <code>data/app.db</code>) mediante la librería <strong>sql.js</strong>, sin requerir compilación de módulos nativos en Windows.</p>
+
+<h1>2. Objetivos del sistema</h1>
+<ul>
+<li>Ofrecer un banco amplio de ejercicios prácticos alineados al enfoque INCOS El Alto.</li>
+<li>Separar por completo la experiencia del <strong>estudiante</strong> (solo practicar) y del <strong>profesor</strong> (supervisión y gestión).</li>
+<li>Registrar usuarios, progreso y respuestas en base de datos local.</li>
+<li>Permitir el registro autónomo de nuevos estudiantes.</li>
+<li>Mostrar tablas de notas, avance y detalle de respuestas por estudiante.</li>
+</ul>
+
+<h1>3. Arquitectura técnica</h1>
+<h2>3.1 Componentes principales</h2>
+<table>
+<tr><th>Componente</th><th>Tecnología</th><th>Función</th></tr>
+<tr><td>Frontend</td><td>index.html</td><td>Interfaz y lógica de ejercicios</td></tr>
+<tr><td>Backend</td><td>Node.js + Express</td><td>API REST y sesiones</td></tr>
+<tr><td>Base de datos</td><td>SQLite (sql.js)</td><td>Usuarios, ejercicios, progreso</td></tr>
+<tr><td>Seguridad</td><td>bcryptjs + express-session</td><td>Login cifrado por rol</td></tr>
+</table>
+
+<h2>3.2 Estructura de archivos</h2>
+<table>
+<tr><th>Archivo</th><th>Descripción</th></tr>
+<tr><td>index.html</td><td>Página principal: login, portal estudiante y profesor</td></tr>
+<tr><td>server.js</td><td>Servidor HTTP y API</td></tr>
+<tr><td>database.js</td><td>Operaciones SQLite</td></tr>
+<tr><td>package.json</td><td>Dependencias y npm start</td></tr>
+<tr><td>data/app.db</td><td>Base de datos generada al ejecutar</td></tr>
+</table>
+
+<h2>3.3 Flujo de datos</h2>
+<p>El usuario accede a <strong>http://localhost:3847</strong>. El navegador carga la aplicación desde Express. Login, registro, ejercicios y progreso se gestionan por API JSON (<code>/api/...</code>) con cookies de sesión. Los datos persisten en <code>data/app.db</code>.</p>
+
+<div class="pagebreak"></div>
+
+<h1>4. Base de datos</h1>
+<h2>4.1 Tablas</h2>
+<table>
+<tr><th>Tabla</th><th>Campos principales</th><th>Propósito</th></tr>
+<tr><td>users</td><td>username, password_hash, role, full_name, email, student_code, career</td><td>Estudiantes y profesores</td></tr>
+<tr><td>exercises</td><td>id, title, category, type, level, prompt, answer, rows_json</td><td>Banco de ejercicios</td></tr>
+<tr><td>progress</td><td>user_id, exercise_id, answer, correct, answered_at</td><td>Respuestas por estudiante</td></tr>
+<tr><td>activity_log</td><td>user_id, action, detail, created_at</td><td>Bitácora del sistema</td></tr>
+</table>
+
+<h2>4.2 Cálculo de notas</h2>
+<p><strong>Nota</strong> = (respuestas correctas ÷ total ejercicios del banco) × 100. También se muestra: resueltos, correctos, incorrectos, pendientes y % de aciertos sobre lo respondido.</p>
+
+<h1>5. Usuarios y seguridad</h1>
+<h2>5.1 Roles</h2>
+<table>
+<tr><th>Rol</th><th>Permisos</th></tr>
+<tr><td>Estudiante</td><td>Practicar, ver guía, guardar progreso. No modifica ejercicios.</td></tr>
+<tr><td>Profesor</td><td>Notas, registro, detalle de respuestas, CRUD de ejercicios, importar/exportar.</td></tr>
+</table>
+
+<h2>5.2 Cuentas de demostración</h2>
+<table>
+<tr><th>Rol</th><th>Usuario</th><th>Contraseña</th></tr>
+<tr><td>Profesor</td><td>profesor</td><td>profesor2026</td></tr>
+<tr><td>Estudiante</td><td>estudiante</td><td>estudiante2026</td></tr>
+</table>
+
+<h1>6. Interfaces de usuario</h1>
+<h2>6.1 Pantalla de acceso</h2>
+<ul>
+<li>Pestaña <strong>Estudiante</strong>: login y registro.</li>
+<li>Pestaña <strong>Profesor</strong>: login docente.</li>
+</ul>
+
+<h2>6.2 Portal del estudiante</h2>
+<ul>
+<li><strong>Practicar</strong>: búsqueda, filtros, lista de ejercicios, verificación de respuestas.</li>
+<li><strong>Guía clasificador</strong>: tabla de referencia presupuestaria.</li>
+<li>Indicadores: disponibles, resueltos, % aciertos.</li>
+<li>Botón «Practicar al azar».</li>
+<li>Etiqueta «Solo practicar» — sin edición.</li>
+</ul>
+
+<h2>6.3 Portal del profesor</h2>
+<ul>
+<li><strong>Notas y avance</strong>: tabla completa; clic en estudiante → detalle de cada respuesta.</li>
+<li><strong>Registro</strong>: fecha, código, usuario, nombre, correo, carrera.</li>
+<li><strong>Ejercicios</strong>: crear, editar, importar JSON, exportar, sincronizar banco.</li>
+<li>Resumen: estudiantes, ejercicios, promedio del grupo.</li>
+</ul>
+
+<div class="pagebreak"></div>
+
+<h1>7. Banco de ejercicios</h1>
+<h2>7.1 Categorías (12)</h2>
+<p>Presupuesto público; Clasificador presupuestario; Partidas presupuestarias; Debe y haber; Ingresos; Egresos; Traspasos; Villa Libertad 2022; Balance general; Programa proyecto actividad; SIGEP y TIC; Contabilidad intermedia.</p>
+
+<h2>7.2 Tipos y niveles</h2>
+<table>
+<tr><th>Tipo</th><th>Descripción</th></tr>
+<tr><td>Clasificación</td><td>Partidas, grupos, estructura programática</td></tr>
+<tr><td>Cálculo</td><td>Operaciones numéricas y saldos</td></tr>
+<tr><td>Asiento</td><td>Debe / Haber y cuentas</td></tr>
+<tr><td>Caso</td><td>Villa Libertad, SIGEP, Moodle</td></tr>
+</table>
+<p>Niveles: <strong>Básico</strong>, <strong>Intermedio</strong>, <strong>Avanzado</strong>. Más de <strong>250 ejercicios</strong> generados automáticamente si la BD está vacía.</p>
+
+<h1>8. API REST</h1>
+<table>
+<tr><th>Método</th><th>Ruta</th><th>Descripción</th></tr>
+<tr><td>POST</td><td>/api/register</td><td>Registro estudiante</td></tr>
+<tr><td>POST</td><td>/api/login</td><td>Inicio de sesión</td></tr>
+<tr><td>GET</td><td>/api/exercises</td><td>Listar ejercicios</td></tr>
+<tr><td>POST</td><td>/api/progress</td><td>Guardar respuesta</td></tr>
+<tr><td>GET</td><td>/api/students</td><td>Reporte notas (profesor)</td></tr>
+<tr><td>GET</td><td>/api/students/:id/detail</td><td>Detalle respuestas</td></tr>
+</table>
+
+<h1>9. Instalación</h1>
+<ol>
+<li>Abrir terminal en la carpeta del proyecto.</li>
+<li><code>npm install</code></li>
+<li><code>npm start</code></li>
+<li>Abrir <strong>http://localhost:3847</strong></li>
+</ol>
+<p><strong>Importante:</strong> no abrir index.html con doble clic; se requiere el servidor.</p>
+
+<h1>10. Diseño responsive</h1>
+<p>CSS Grid/Flexbox, tablas con scroll horizontal, menú hamburguesa en móviles, portales con identidad visual E (estudiante) y P (profesor).</p>
+
+<h1>11. Contenido académico</h1>
+<p>Alineado a INCOS El Alto: clasificador boliviano, partidas 25200/34110, Villa Libertad 2022, SIGEP, TIC, ingresos/egresos y traspasos. Relacionado con material de tesis en Contabilidad Gubernamental.</p>
+
+<h1>12. Conclusiones</h1>
+<ul>
+<li>Sistema funcional con roles separados y persistencia en BD.</li>
+<li>Ejecutar con <code>npm start</code> en aula.</li>
+<li>Producción: HTTPS, SESSION_SECRET, respaldo de app.db.</li>
+<li>Mejoras: exportar notas a Excel, reinicio de progreso, recuperación de contraseña.</li>
+</ul>
+
+<h1>13. Dependencias npm</h1>
+<table>
+<tr><th>Paquete</th><th>Uso</th></tr>
+<tr><td>express</td><td>Servidor web</td></tr>
+<tr><td>sql.js</td><td>SQLite en JavaScript</td></tr>
+<tr><td>bcryptjs</td><td>Cifrado de contraseñas</td></tr>
+<tr><td>express-session</td><td>Sesiones</td></tr>
+<tr><td>cors</td><td>Peticiones CORS</td></tr>
+</table>
+
+<p style="text-align:center;margin-top:48px;"><em>— Fin del informe —</em></p>
+
+</body>
+</html>

@@ -1,0 +1,169 @@
+{\rtf1\ansi\deff0
+{\fonttbl{\f0 Calibri;}{\f1 Calibri Bold;}}
+\paperw11906\paperh16838\margl1701\margr1701\margt1701\margb1701
+
+\pard\qc\b\fs32 INFORME TECNICO\par
+\pard\qc\fs24 Simulador Web de Ejercicios\par
+\pard\qc\fs24 Contabilidad Gubernamental Bolivia\par
+\pard\qc\fs22 INCOS El Alto\par
+\pard\qc\fs20\i Plataforma bimodal con base de datos SQLite\par
+\pard\qc\fs18 18 de mayo de 2026\par
+\pard\par
+
+\pard\fs26\b 1. Resumen ejecutivo\b0\par
+\pard\fs22 El presente informe documenta el sistema web desarrollado para la practica de Contabilidad Gubernamental en Bolivia. La aplicacion permite a los estudiantes resolver ejercicios sobre presupuesto publico, clasificadores presupuestarios, partidas, debe y haber, ingresos, egresos, traspasos presupuestarios y casos integrados como Villa Libertad 2022, mientras el profesor supervisa notas, el registro de alumnos y la gestion del banco de ejercicios.\par
+\pard\par
+La solucion combina una interfaz web responsive (HTML, CSS y JavaScript), un servidor Node.js con Express y una base de datos SQLite almacenada en el archivo data/app.db mediante la libreria sql.js, sin requerir compilacion de modulos nativos en Windows.\par
+\pard\par
+
+\pard\fs26\b 2. Objetivos del sistema\b0\par
+\pard\fs22 - Ofrecer un banco amplio de ejercicios practicos alineados al enfoque INCOS El Alto.\par
+\pard\fs22 - Separar por completo la experiencia del estudiante (solo practicar) y del profesor (supervision y gestion).\par
+\pard\fs22 - Registrar usuarios, progreso y respuestas en base de datos local.\par
+\pard\fs22 - Permitir el registro autonomo de nuevos estudiantes.\par
+\pard\fs22 - Mostrar tablas de notas, avance y detalle de respuestas por estudiante.\par
+\pard\par
+
+\pard\fs26\b 3. Arquitectura tecnica\b0\par
+\pard\fs24\b 3.1 Componentes principales\b0\par
+\pard\fs22\b Frontend:\b0 index.html (HTML5, CSS3, JavaScript) - interfaz de usuario y logica de ejercicios.\par
+\pard\fs22\b Backend:\b0 server.js (Node.js + Express) - API REST, sesiones y archivos estaticos.\par
+\pard\fs22\b Base de datos:\b0 database.js + sql.js (SQLite) - usuarios, ejercicios, progreso y bitacora.\par
+\pard\fs22\b Seguridad:\b0 express-session + bcryptjs - autenticacion por rol con contrasenas cifradas.\par
+\pard\par
+
+\pard\fs24\b 3.2 Estructura de archivos\b0\par
+\pard\fs22 - index.html: pagina principal con login, portal estudiante y portal profesor.\par
+\pard\fs22 - server.js: servidor HTTP y endpoints de la API.\par
+\pard\fs22 - database.js: inicializacion y operaciones de la base de datos.\par
+\pard\fs22 - package.json: dependencias y comando npm start.\par
+\pard\fs22 - data/app.db: base de datos generada al ejecutar el servidor.\par
+\pard\par
+
+\pard\fs24\b 3.3 Flujo de datos\b0\par
+\pard\fs22 El usuario accede a http://localhost:3847. El navegador carga la aplicacion desde Express. Las operaciones de login, registro, consulta de ejercicios y guardado de progreso se realizan mediante peticiones JSON a /api/... con cookies de sesion. Los datos persisten en data/app.db.\par
+\pard\par
+
+\pard\fs26\b 4. Base de datos\b0\par
+\pard\fs24\b 4.1 Tablas\b0\par
+\pard\fs22\b users:\b0 username, password_hash, role (estudiante/profesor), full_name, email, student_code, career, created_at.\par
+\pard\fs22\b exercises:\b0 id, title, category, type, level, entity, prompt, answer, justification, rows_json.\par
+\pard\fs22\b progress:\b0 user_id, exercise_id, answer, correct, answered_at.\par
+\pard\fs22\b activity_log:\b0 user_id, action, detail, created_at.\par
+\pard\par
+
+\pard\fs24\b 4.2 Calculo de notas\b0\par
+\pard\fs22 La nota mostrada al profesor es el porcentaje de aciertos sobre el total de ejercicios del banco: (correctos / total ejercicios) x 100. Tambien se muestra el porcentaje de aciertos sobre los ejercicios ya respondidos, cantidad de incorrectos y pendientes.\par
+\pard\par
+
+\pard\fs26\b 5. Usuarios y seguridad\b0\par
+\pard\fs24\b 5.1 Roles\b0\par
+\pard\fs22\b Estudiante:\b0 practicar ejercicios, ver guia clasificador, guardar progreso. No puede modificar el banco de ejercicios.\par
+\pard\fs22\b Profesor:\b0 ver tablas de notas y registro, detalle de cada respuesta, crear/editar/importar/exportar ejercicios.\par
+\pard\par
+
+\pard\fs24\b 5.2 Cuentas de demostracion\b0\par
+\pard\fs22 Profesor: usuario \b profesor\b0  / contrasena \b profesor2026\b0\par
+\pard\fs22 Estudiante: usuario \b estudiante\b0  / contrasena \b estudiante2026\b0\par
+\pard\par
+
+\pard\fs24\b 5.3 Registro de estudiantes\b0\par
+\pard\fs22 Desde la pantalla de acceso, un estudiante nuevo puede registrarse con nombre completo, usuario, contrasena, codigo, carrera y correo opcional. La contrasena se almacena cifrada con bcrypt.\par
+\pard\par
+
+\pard\fs26\b 6. Interfaces de usuario\b0\par
+\pard\fs24\b 6.1 Pantalla de acceso\b0\par
+\pard\fs22 - Pestana Estudiante: inicio de sesion y enlace a registro.\par
+\pard\fs22 - Pestana Profesor: inicio de sesion docente.\par
+\pard\fs22 - Formulario de registro para nuevos estudiantes.\par
+\pard\par
+
+\pard\fs24\b 6.2 Portal del estudiante (interfaz separada)\b0\par
+\pard\fs22 - Pestana Practicar: busqueda, filtros (categoria, tipo, nivel), lista de ejercicios, campo de respuesta y boton Verificar.\par
+\pard\fs22 - Pestana Guia clasificador: tabla de referencia (presupuesto, clasificador, ingresos, egresos, debe/haber, traspasos, DF/OF/RO, programa-proyecto-actividad).\par
+\pard\fs22 - Indicadores: ejercicios disponibles, resueltos y porcentaje de aciertos.\par
+\pard\fs22 - Boton Practicar al azar.\par
+\pard\fs22 - Etiqueta Solo practicar: sin permisos de edicion.\par
+\pard\par
+
+\pard\fs24\b 6.3 Portal del profesor (interfaz separada)\b0\par
+\pard\fs22 - Pestana Notas y avance: tabla con codigo, usuario, nombre, carrera, resueltos, correctos, incorrectos, pendientes, % aciertos y nota. Al hacer clic en un estudiante se muestra el detalle de cada respuesta (ejercicio, categoria, tipo, respuesta, resultado, fecha).\par
+\pard\fs22 - Pestana Registro: fecha de registro, codigo, usuario, nombre, correo y carrera.\par
+\pard\fs22 - Pestana Ejercicios: formulario para crear/editar ejercicios, exportar JSON/CSV, importar JSON, sincronizar banco a BD, listado de ejercicios.\par
+\pard\fs22 - Resumen: total estudiantes, total ejercicios y promedio del grupo.\par
+\pard\fs22 - Boton Actualizar reportes.\par
+\pard\par
+
+\pard\fs26\b 7. Banco de ejercicios\b0\par
+\pard\fs24\b 7.1 Categorias tematicas (12)\b0\par
+\pard\fs22 Presupuesto publico; Clasificador presupuestario; Partidas presupuestarias; Debe y haber; Ingresos; Egresos; Traspasos; Villa Libertad 2022; Balance general; Programa proyecto actividad; SIGEP y TIC; Contabilidad intermedia.\par
+\pard\par
+
+\pard\fs24\b 7.2 Tipos de ejercicio\b0\par
+\pard\fs22 - Clasificacion: identificar partidas, grupos o estructura programatica.\par
+\pard\fs22 - Calculo: operaciones numericas y saldos.\par
+\pard\fs22 - Asiento: determinar Debe o Haber y cuentas.\par
+\pard\fs22 - Caso: situaciones integradas (Villa Libertad, SIGEP, Moodle).\par
+\pard\par
+
+\pard\fs24\b 7.3 Niveles\b0\par
+\pard\fs22 Basico, Intermedio y Avanzado (incluye ejercicios al reves de contabilidad intermedia).\par
+\pard\par
+\pard\fs22 El sistema genera automaticamente mas de 250 ejercicios si la base de datos esta vacia. El profesor puede ampliar el banco mediante formulario o importacion JSON.\par
+\pard\par
+
+\pard\fs26\b 8. API REST (endpoints)\b0\par
+\pard\fs22 POST /api/register - Registro de estudiante\par
+\pard\fs22 POST /api/login - Inicio de sesion\par
+\pard\fs22 POST /api/logout - Cerrar sesion\par
+\pard\fs22 GET /api/me - Usuario en sesion\par
+\pard\fs22 GET /api/exercises - Listar ejercicios\par
+\pard\fs22 POST /api/exercises - Guardar ejercicio (profesor)\par
+\pard\fs22 POST /api/exercises/bulk - Carga masiva (profesor)\par
+\pard\fs22 DELETE /api/exercises/:id - Eliminar ejercicio (profesor)\par
+\pard\fs22 GET /api/progress - Consultar progreso\par
+\pard\fs22 POST /api/progress - Registrar respuesta (estudiante)\par
+\pard\fs22 GET /api/students - Reporte de notas y registro (profesor)\par
+\pard\fs22 GET /api/students/:id/detail - Detalle de respuestas (profesor)\par
+\pard\par
+
+\pard\fs26\b 9. Instalacion y ejecucion\b0\par
+\pard\fs24\b 9.1 Requisitos\b0\par
+\pard\fs22 - Node.js 18 o superior\par
+\pard\fs22 - npm\par
+\pard\fs22 - Navegador web moderno\par
+\pard\par
+
+\pard\fs24\b 9.2 Pasos\b0\par
+\pard\fs22 1. Abrir terminal en la carpeta del proyecto.\par
+\pard\fs22 2. Ejecutar: npm install\par
+\pard\fs22 3. Ejecutar: npm start\par
+\pard\fs22 4. Abrir: http://localhost:3847\par
+\pard\par
+\pard\fs22\b Importante:\b0 no abrir index.html con doble clic; el login y la base de datos requieren el servidor activo.\par
+\pard\par
+
+\pard\fs26\b 10. Diseno responsive\b0\par
+\pard\fs22 La interfaz utiliza CSS Grid y Flexbox, tipografia adaptable, tablas con desplazamiento horizontal en moviles y menu hamburguesa. Los portales estudiante y profesor tienen identidad visual diferenciada.\par
+\pard\par
+
+\pard\fs26\b 11. Contenido academico de referencia\b0\par
+\pard\fs22 Inspirado en formacion INCOS El Alto: clasificador presupuestario boliviano, partidas (25200, 34110, etc.), caso Villa Libertad 2022, SIGEP, Moodle, registros de ingreso/egreso y traspasos presupuestarios. Material relacionado con tesis y documentos de Contabilidad Gubernamental.\par
+\pard\par
+
+\pard\fs26\b 12. Conclusiones\b0\par
+\pard\fs22 - El sistema cumple como simulador practico con roles separados y persistencia en BD.\par
+\pard\fs22 - Ejecutar siempre con npm start en aula o laboratorio.\par
+\pard\fs22 - Para produccion: cambiar SESSION_SECRET, usar HTTPS, respaldar data/app.db.\par
+\pard\fs22 - Mejoras futuras: exportar notas a Excel, reinicio de progreso por profesor, recuperacion de contrasena.\par
+\pard\par
+
+\pard\fs26\b 13. Dependencias npm\b0\par
+\pard\fs22 express ^4.21.2 - Servidor web\par
+\pard\fs22 sql.js ^1.13.0 - SQLite en JavaScript\par
+\pard\fs22 bcryptjs ^2.4.3 - Cifrado de contrasenas\par
+\pard\fs22 express-session ^1.18.1 - Sesiones\par
+\pard\fs22 cors ^2.8.5 - Peticiones CORS\par
+\pard\par
+\pard\qc\fs18 --- Fin del informe ---\par
+}
